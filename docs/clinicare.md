@@ -95,9 +95,9 @@ The two OpenCode systems address their models as routes on an OpenAI-compatible 
 CliniCARE runs any model OpenRouter serves on OpenCode when the system is `openrouter:<OpenRouter model id>`. OpenCode calls OpenRouter directly, so no gateway is needed: set `OPENROUTER_API_KEY` in CliniCARE's `.env` and rebuild the tasks with it set, which adds `openrouter.ai` to the trial's network allowlist. The row's `harbor_model` is the id with an `openrouter/` prefix:
 
 ```yaml
-  - model: qwen/qwen3.8-max
-    system: openrouter:qwen/qwen3.8-max
-    harbor_model: openrouter/qwen/qwen3.8-max
+  - model: moonshotai/kimi-k3
+    system: openrouter:moonshotai/kimi-k3
+    harbor_model: openrouter/moonshotai/kimi-k3
     effort: null
 ```
 
