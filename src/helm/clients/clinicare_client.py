@@ -76,10 +76,15 @@ def job_name(system: str, task_id: str, tasks_dir: Path, effort: Optional[str] =
 
     The tasks-dir hash keeps two builds that share task ids (a smoke dir and the full build) from
     colliding on one job dir, which harbor would refuse to resume. A system can be CliniCARE's
-    ``openrouter:<model id>``, whose ``/`` and ``:`` cannot go in a directory name.
+    ``openrouter:<model id>``, whose ``/`` and ``:`` cannot go in a directory name. Such a name is
+    made path-safe and gets a short hash of the original, because mapping ``/`` and ``:`` to ``-``
+    would give ``openrouter:a/b:free`` and ``openrouter:a/b-free`` one job dir. A name that is
+    already path-safe (every listed system) is used unchanged, so existing jobs still resume.
     """
     build = hashlib.sha256(str(Path(tasks_dir).resolve()).encode()).hexdigest()[:8]
     safe = re.sub(r"[^A-Za-z0-9._-]+", "-", system)
+    if safe != system:
+        safe += "-" + hashlib.sha256(system.encode()).hexdigest()[:8]
     return f"medhelm_{safe}" + (f"_eff-{effort}" if effort else "") + f"_{build}_{task_id}"
 
 

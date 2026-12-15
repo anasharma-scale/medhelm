@@ -137,10 +137,17 @@ def test_job_name_is_deterministic_and_separates_builds(tmp_path):
 
 
 def test_job_name_of_an_openrouter_system_is_a_single_dir_name(tmp_path):
-    name = job_name("openrouter:vendor/model-x:free", TASK, tmp_path / "tasks")
+    tasks = tmp_path / "tasks"
+    name = job_name("openrouter:vendor/model-x:free", TASK, tasks)
     assert "/" not in name and ":" not in name
-    assert name.startswith("medhelm_openrouter-vendor-model-x-free_")
-    assert name != job_name("openrouter:vendor/model-y", TASK, tmp_path / "tasks")
+    assert name.startswith("medhelm_openrouter-vendor-model-x-free-")
+    assert name != job_name("openrouter:vendor/model-y", TASK, tasks)
+    # Path-safe forms collide (`/` and `:` both become `-`); the hash of the original keeps them apart.
+    assert job_name("openrouter:vendor/model:free", TASK, tasks) != job_name(
+        "openrouter:vendor/model-free", TASK, tasks
+    )
+    # A listed system's name is already path-safe and is unchanged, so existing jobs still resume.
+    assert job_name("codex-gptx", TASK, tasks).startswith("medhelm_codex-gptx_")
 
 
 def test_read_trial_takes_task_id_from_task_path(tmp_path):
