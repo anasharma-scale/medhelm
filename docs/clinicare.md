@@ -90,6 +90,19 @@ The map ships with five models, run by CliniCARE's `--systems medhelm` group:
 
 The two OpenCode systems address their models as routes on an OpenAI-compatible gateway (`fireworks_ai/qwen3p8-max`, `meta_ai/muse-spark-1.3`), so they need `OPENAI_BASE_URL` set to a gateway that serves those names. Add a row for any other model you run. An unmapped model fails closed. Every trial, live or replayed, is checked against `harbor_model`, and a mismatch stops the run rather than publish one model's scores under another's name. The run entry still needs a `model_deployment` registered for the model; it is not called.
 
+### Any OpenRouter model
+
+CliniCARE runs any model OpenRouter serves on OpenCode when the system is `openrouter:<OpenRouter model id>`. OpenCode calls OpenRouter directly, so no gateway is needed: set `OPENROUTER_API_KEY` in CliniCARE's `.env` and rebuild the tasks with it set, which adds `openrouter.ai` to the trial's network allowlist. The row's `harbor_model` is the id with an `openrouter/` prefix:
+
+```yaml
+  - model: qwen/qwen3.8-max
+    system: openrouter:qwen/qwen3.8-max
+    harbor_model: openrouter/qwen/qwen3.8-max
+    effort: null
+```
+
+Claude, GPT and Gemini models can be mapped this way too, but CliniCARE's published numbers for them come from each vendor's own CLI (the systems in the table above), so their OpenCode scores are not comparable to those.
+
 ## Parallelism
 
 Cases run in parallel: `--num-threads N` means N concurrent episodes, each with its own containers. Start with 4–8 on a laptop and up to 16 on a large machine. Your model provider's rate limit is usually the binding constraint. If you see 429s, lower it rather than relying on retries.

@@ -4,7 +4,9 @@
 #
 #   model         the evaluated MedHELM model (the leaderboard row). Exact match only.
 #   system        a System tag in CliniCARE's scripts/run_sweep.py: picks the agent harness, the
-#                 model string harbor sends, web-off flags and credential forwarding.
+#                 model string harbor sends, web-off flags and credential forwarding. Or
+#                 openrouter:<OpenRouter model id> for any OpenRouter model on opencode, with
+#                 harbor_model openrouter/<id> (docs/clinicare.md, "Any OpenRouter model").
 #   harbor_model  the model string that system runs, as recorded in each trial's result.json
 #                 (config.agent.model_name). Checked on every trial, live or replayed.
 #   effort        optional reasoning effort (minimal | low | medium | high | xhigh).

@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import signal
 import subprocess
 import threading
@@ -74,10 +75,12 @@ def job_name(system: str, task_id: str, tasks_dir: Path, effort: Optional[str] =
     """One harbor job per (system, effort, tasks build, case). Deterministic, so re-running resumes it.
 
     The tasks-dir hash keeps two builds that share task ids (a smoke dir and the full build) from
-    colliding on one job dir, which harbor would refuse to resume.
+    colliding on one job dir, which harbor would refuse to resume. A system can be CliniCARE's
+    ``openrouter:<model id>``, whose ``/`` and ``:`` cannot go in a directory name.
     """
     build = hashlib.sha256(str(Path(tasks_dir).resolve()).encode()).hexdigest()[:8]
-    return f"medhelm_{system}" + (f"_eff-{effort}" if effort else "") + f"_{build}_{task_id}"
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "-", system)
+    return f"medhelm_{safe}" + (f"_eff-{effort}" if effort else "") + f"_{build}_{task_id}"
 
 
 def run_in_process_group(cmd: list, timeout: int, **kwargs: Any) -> subprocess.CompletedProcess:

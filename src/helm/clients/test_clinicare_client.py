@@ -136,6 +136,13 @@ def test_job_name_is_deterministic_and_separates_builds(tmp_path):
     assert "_eff-high_" in job_name("codex-gptx", TASK, full, "high")
 
 
+def test_job_name_of_an_openrouter_system_is_a_single_dir_name(tmp_path):
+    name = job_name("openrouter:vendor/model-x:free", TASK, tmp_path / "tasks")
+    assert "/" not in name and ":" not in name
+    assert name.startswith("medhelm_openrouter-vendor-model-x-free_")
+    assert name != job_name("openrouter:vendor/model-y", TASK, tmp_path / "tasks")
+
+
 def test_read_trial_takes_task_id_from_task_path(tmp_path):
     long_id = "placeholder-scenario-with-a-long-name-000001"
     trial = _trial(tmp_path / "job", long_id)
