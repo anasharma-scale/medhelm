@@ -3395,6 +3395,14 @@ models:
     release_date: 2026-09-03
     tags: [TEXT_MODEL_TAG, VISION_LANGUAGE_MODEL_TAG, OPENAI_CHATGPT_MODEL_TAG, LIMITED_FUNCTIONALITY_TEXT_MODEL_TAG, INSTRUCTION_FOLLOWING_MODEL_TAG]
 
+  - name: openai/gpt-6.1-sol
+    display_name: GPT-6.1 Sol
+    description: GPT-6.1 Sol is an update to GPT-6 Sol, the model below GPT-6 Astra in OpenAI's GPT-6 family, aimed at agentic coding, computer use and document-heavy professional work. ([blog](https://openai.com/index/introducing-gpt-6-1-sol/))
+    creator_organization_name: OpenAI
+    access: limited
+    release_date: 2026-09-29
+    tags: [TEXT_MODEL_TAG, VISION_LANGUAGE_MODEL_TAG, OPENAI_CHATGPT_MODEL_TAG, LIMITED_FUNCTIONALITY_TEXT_MODEL_TAG, INSTRUCTION_FOLLOWING_MODEL_TAG]
+
   - name: openai/whisper-1_gpt-4o-2024-11-20
     display_name: Whisper-1 + GPT-4o (2024-11-20)
     description: Transcribes the text with Whisper-1 and then uses GPT-4o to generate a response.

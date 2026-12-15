@@ -78,7 +78,7 @@ models:
     effort: null
 ```
 
-The map ships with five models, run by CliniCARE's `--systems medhelm` group:
+The map ships with six models, run by CliniCARE's `--systems medhelm` group:
 
 | MedHELM model | CliniCARE system | harness |
 | --- | --- | --- |
@@ -86,6 +86,7 @@ The map ships with five models, run by CliniCARE's `--systems medhelm` group:
 | `google/gemini-3.8-flash` | `gemini-38flash` | Gemini CLI |
 | `meta/muse-spark-1.3` | `opencode-musespark13` | OpenCode |
 | `openai/gpt-6-astra` | `codex-gpt6astra` | Codex |
+| `openai/gpt-6.1-sol` | `codex-gpt61sol` | Codex |
 | `qwen/qwen3.8-max-0902` | `opencode-qwen38max` | OpenCode |
 
 The two OpenCode systems address their models as routes on an OpenAI-compatible gateway (`fireworks_ai/qwen3p8-max`, `meta_ai/muse-spark-1.3`), so they need `OPENAI_BASE_URL` set to a gateway that serves those names. Add a row for any other model you run. An unmapped model fails closed. Every trial, live or replayed, is checked against `harbor_model`, and a mismatch stops the run rather than publish one model's scores under another's name. The run entry still needs a `model_deployment` registered for the model; it is not called.

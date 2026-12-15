@@ -35,6 +35,10 @@ models:
     system: codex-gpt6astra
     harbor_model: openai/gpt-6-astra
     effort: null
+  - model: openai/gpt-6.1-sol
+    system: codex-gpt61sol
+    harbor_model: openai/gpt-6.1-sol
+    effort: null
   - model: qwen/qwen3.8-max-0902
     system: opencode-qwen38max
     harbor_model: openai/fireworks_ai/qwen3p8-max
